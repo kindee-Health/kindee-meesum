@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#247a43"><meta name="description" content="กินดี มีสุ่ม แอปสุ่มเมนูอาหารสุขภาพและค้นหาจากวัตถุดิบ">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon-192.png">
+<title>กินดี มีสุ่ม</title>
+<style>
+:root{--green:#247a43;--green2:#e8f5e9;--orange:#f39a32;--cream:#fffaf0;--ink:#243329;--muted:#65756a;--line:#e4eadf}
+*{box-sizing:border-box}body{margin:0;background:#f5f8f2;color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Thai",sans-serif;font-size:17px}
+header{background:linear-gradient(120deg,#e4f5e5,#fff0d8);padding:22px 16px 18px;text-align:center;border-bottom:1px solid var(--line)}
+.logo{font-size:42px}h1{margin:0;color:var(--green);font-size:32px}header p{margin:4px 0;color:#526c57}
+main{max-width:760px;margin:auto;padding:14px 14px 92px}.nav{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:12px 0}
+button,.nav button{border:0;border-radius:15px;padding:13px 10px;font:inherit;font-weight:700;cursor:pointer}
+.nav button{background:#fff;border:1px solid var(--line);font-size:14px;color:var(--green)}.nav button.active{background:var(--green);color:white}
+.panel{background:white;border:1px solid var(--line);border-radius:22px;padding:17px;margin:12px 0;box-shadow:0 3px 12px #244d2b0b}
+h2{font-size:23px;color:var(--green);margin:0 0 10px}h3{margin:0 0 7px;font-size:21px}
+.sub{color:var(--muted);font-size:15px}.hero{text-align:center;background:linear-gradient(140deg,#e8f5e9,#fff2dc)}
+.big{width:100%;background:var(--orange);color:#422b0d;font-size:23px;padding:18px;border-radius:18px;margin-top:12px}
+.secondary{background:#e8f5e9;color:var(--green)}.outline{background:#fff;border:1px solid var(--line);color:var(--green)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{background:#f7fbf5;border:1px solid var(--line);border-radius:17px;padding:16px;text-align:left;color:var(--green);min-height:95px}
+input{width:100%;padding:15px;border:1px solid #cbd9ca;border-radius:14px;font:inherit;font-size:17px;margin:6px 0 12px}
+.item{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:15px;padding:12px;margin:8px 0;background:white}
+.foodicon{width:52px;height:52px;flex:0 0 52px;border-radius:14px;background:#edf6e9;display:grid;place-items:center;font-size:27px}
+.item button{margin-left:auto;background:#e8f5e9;color:var(--green);font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.tag{display:inline-block;background:#e8f5e9;color:#246c3b;border-radius:99px;padding:5px 10px;font-size:13px;margin:2px}
+.recipe{background:#fff8e9;border-radius:16px;padding:14px;margin:10px 0}.recipe p{line-height:1.65;margin:6px 0}
+.heart{background:#fff0f0;color:#a33}.note{font-size:13px;color:#66746a;line-height:1.6}
+.hidden{display:none}.footer{text-align:center;color:#718071;font-size:13px;padding:18px}
+@media(min-width:650px){main{padding-top:22px}.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="logo">🥗🍊</div><h1>กินดี มีสุ่ม</h1><p>สุ่มเมนูดี เลือกกินลดเค็ม เติมเต็มสุขภาพ</p><div class="row" style="justify-content:center"><span class="tag">50 เมนู</span><span class="tag">ค้นหาวัตถุดิบ</span><span class="tag">3 อ. 2 ส.</span></div></header>
+<main>
+<nav class="nav">
+<button class="active" data-page="home">🏠 หน้าหลัก</button><button data-page="search">🔎 ค้นหา</button><button data-page="all">📖 เมนูทั้งหมด</button><button data-page="health">💚 สุขภาพ</button>
+</nav>
+<section id="home">
+<div class="panel hero"><h2>วันนี้กินอะไรดีนะ?</h2><p class="sub">ให้เราช่วยเลือกเมนูสุขภาพให้คุณ</p><div style="font-size:64px;margin:12px">🎡</div><button class="big" id="randomBtn">🔀 สุ่มเมนูวันนี้</button><p class="note">สุ่มจากคลังเมนูเริ่มต้น 50 รายการ</p></div>
+<div class="grid">
+<button class="tile" data-goto="search">🧺<br><b>มีอะไรในตู้เย็น?</b><br><small>ค้นหาจากวัตถุดิบ</small></button>
+<button class="tile" data-goto="all">📚<br><b>คลังเมนู 50 เมนู</b><br><small>เลือกดูสูตรอาหาร</small></button>
+<button class="tile" data-goto="favs">❤️<br><b>เมนูโปรด</b><br><small>เมนูที่บันทึกไว้</small></button>
+<button class="tile" data-goto="health">🏃<br><b>3 อ. 2 ส.</b><br><small>ดูแลสุขภาพ</small></button>
+</div>
+<div id="result" class="panel hidden"></div>
+</section>
+<section id="search" class="hidden"><div class="panel"><h2>🧺 มีอะไรในตู้เย็น?</h2><p class="sub">พิมพ์วัตถุดิบหรือชื่อเมนู เช่น ไข่ ปลา ฟักทอง ผัก</p><input id="searchInput" placeholder="ค้นหาวัตถุดิบหรือชื่อเมนู"><div id="searchResults"></div></div></section>
+<section id="all" class="hidden"><div class="panel"><h2>📖 คลังเมนูสุขภาพ 50 เมนู</h2><input id="allInput" placeholder="ค้นหาชื่อเมนูหรือวัตถุดิบ"><div id="allResults"></div></div></section>
+<section id="favs" class="hidden"><div class="panel"><h2>❤️ เมนูโปรดของฉัน</h2><div id="favResults"></div></div></section>
+<section id="health" class="hidden">
+<div class="panel"><h2>💚 ดูแลสุขภาพ 3 อ. 2 ส.</h2>
+<div class="recipe"><h3>🥗 อ. อาหาร</h3><p>กินอาหารหลากหลาย เพิ่มผักและผลไม้สด ลดหวาน มัน เค็ม และเลือกวัตถุดิบสดใหม่</p></div>
+<div class="recipe"><h3>🚶 อ. ออกกำลังกาย</h3><p>เคลื่อนไหวร่างกายสม่ำเสมอ เลือกกิจกรรมให้เหมาะกับวัยและสุขภาพ</p></div>
+<div class="recipe"><h3>🧘 อ. อารมณ์</h3><p>ผ่อนคลายความเครียด พักผ่อนให้เพียงพอ และทำกิจกรรมที่ชอบ</p></div>
+<div class="recipe"><h3>🚭 ส. ไม่สูบบุหรี่</h3><p>หลีกเลี่ยงบุหรี่และควันบุหรี่ ขอคำปรึกษาเพื่อเลิกบุหรี่เมื่อจำเป็น</p></div>
+<div class="recipe"><h3>🍹 ส. ไม่ดื่มสุรา</h3><p>หลีกเลี่ยงเครื่องดื่มแอลกอฮอล์</p></div>
+<p class="note">ข้อมูลทั่วไป: WHO แนะนำให้ผู้ใหญ่บริโภคโซเดียมน้อยกว่า 2,000 มิลลิกรัมต่อวัน ทั้งนี้ผู้มีโรคไตหรือข้อจำกัดอาหารควรปรึกษาบุคลากรสุขภาพเพื่อกำหนดเป้าหมายที่เหมาะสม</p>
+</div></section>
+<section id="detail" class="hidden"><div class="panel" id="detailContent"></div></section>
+<div class="footer">กินดี มีสุ่ม · ต้นแบบนวัตกรรมส่งเสริมการเลือกอาหารลดเค็ม<br>ข้อมูลโซเดียมของแต่ละสูตรต้องคำนวณและตรวจสอบก่อนนำไปใช้จริง</div>
+</main>
+<script src="menus.js"></script>
+<script>
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+let currentPage='home', currentMenu=null;
+let favorites=JSON.parse(localStorage.getItem('kindee-favs')||'[]');
+function showPage(page){currentPage=page;['home','search','all','favs','health','detail'].forEach(p=>$('#'+p).classList.toggle('hidden',p!==page));$$('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if(page==='favs')renderFavs();if(page==='all')renderList(MENUS,'#allResults');}
+function card(m){return `<div class="item"><div class="foodicon">🥘</div><div style="flex:1"><b>${m.name}</b><div class="sub">${m.category} · ${m.time}</div><div class="note">${m.ingredients}</div></div><button data-open="${m.id}">ดูสูตร</button></div>`}
+function renderList(list,target){$(target).innerHTML=list.length?list.map(card).join(''):'<p class="sub">ไม่พบเมนู ลองค้นหาคำอื่น</p>';bindOpen();}
+function bindOpen(){$$('button[data-open]').forEach(b=>b.onclick=()=>openDetail(MENUS.find(m=>m.id===b.dataset.open)));}
+function openDetail(m){currentMenu=m;showPage('detail');const saved=favorites.includes(m.id);$('#detailContent').innerHTML=`<button class="outline" id="backBtn">← กลับ</button><div style="font-size:56px;text-align:center;margin:15px">🥗</div><span class="tag">${m.category}</span><h2>${m.name}</h2><p class="sub">⏱ ${m.time} · สำหรับ ${m.servings}</p><div class="recipe"><h3>🧺 วัตถุดิบ</h3><p>${m.ingredients}</p></div><div class="recipe"><h3>👩‍🍳 วิธีทำ</h3><p>${m.method}</p></div><div class="recipe"><h3>💚 เคล็ดลับลดเค็ม</h3><p>${m.tips}</p></div><p class="note">ปริมาณโซเดียม: ${m.sodium_label} — ยังไม่ควรใช้เป็นข้อมูลโภชนาการเฉพาะบุคคลจนกว่าจะคำนวณจากสูตรจริง</p><button class="big" id="favBtn">${saved?'♥ บันทึกแล้ว':'♡ บันทึกเมนูโปรด'}</button>`;$('#backBtn').onclick=()=>showPage('all');$('#favBtn').onclick=()=>{favorites=saved?favorites.filter(x=>x!==m.id):[...favorites,m.id];localStorage.setItem('kindee-favs',JSON.stringify(favorites));openDetail(m)};}
+function randomMenu(){const m=MENUS[Math.floor(Math.random()*MENUS.length)];$('#result').classList.remove('hidden');$('#result').innerHTML=`<span class="tag">🎉 ผลการสุ่ม</span><h2>${m.name}</h2><p class="sub">${m.category} · ${m.time}</p><p>${m.ingredients}</p><button class="secondary" id="showRecipe">ดูวัตถุดิบและวิธีทำ</button> <button class="outline" id="again">สุ่มใหม่</button>`;$('#showRecipe').onclick=()=>openDetail(m);$('#again').onclick=randomMenu;}
+function renderFavs(){const list=MENUS.filter(m=>favorites.includes(m.id));renderList(list,'#favResults');}
+function searchNow(){const q=$('#searchInput').value.trim().toLocaleLowerCase('th');const list=MENUS.filter(m=>(m.name+' '+m.ingredients+' '+m.category).toLocaleLowerCase('th').includes(q));renderList(list,'#searchResults');}
+function allSearch(){const q=$('#allInput').value.trim().toLocaleLowerCase('th');renderList(MENUS.filter(m=>(m.name+' '+m.ingredients+' '+m.category).toLocaleLowerCase('th').includes(q)),'#allResults');}
+$$('.nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+$$('[data-goto]').forEach(b=>b.onclick=()=>showPage(b.dataset.goto));
+$('#randomBtn').onclick=randomMenu;$('#searchInput').addEventListener('input',searchNow);$('#allInput').addEventListener('input',allSearch);
+renderList(MENUS,'#allResults');searchNow();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
